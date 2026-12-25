@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas &amp; A Little Secret</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Load Kalam for handwritten headings and Noto Sans Myanmar for crisp Burmese legibility -->
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Ambient falling snow and ornament layer kept decorative for assistive tech -->
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <!-- Fixed music toggle so the visitor can start or pause the melody on any screen -->
+  <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play Christmas melody">
+    <svg class="icon-music" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+    </svg>
+    <span class="music-label" id="musicLabel">Play Music</span>
+  </button>
+
+  <main class="scene">
+    <!-- Intro screen with the sage green Christmas envelope -->
+    <section class="screen intro-screen" id="introScreen">
+      <!-- Decorative festive tree emblem to establish the holiday theme immediately -->
+      <div class="christmas-art" aria-hidden="true">
+        <svg viewBox="0 0 120 110" width="96" height="88" fill="none">
+          <polygon points="60,6 64,17 76,17 66,24 70,35 60,28 50,35 54,24 44,17 56,17" fill="#d9a441" />
+          <polygon points="60,24 32,60 88,60" fill="#7aa686" />
+          <polygon points="60,44 24,84 96,84" fill="#5f8f6d" />
+          <rect x="52" y="84" width="16" height="16" rx="3" fill="#9c6b4e" />
+          <circle cx="52" cy="54" r="4" fill="#c94a4a" />
+          <circle cx="70" cy="68" r="4.5" fill="#e5b95c" />
+          <circle cx="44" cy="74" r="4" fill="#f7efe5" />
+          <circle cx="62" cy="78" r="3.5" fill="#c94a4a" />
+        </svg>
+      </div>
+
+      <p class="intro-eyebrow">A Special December Delivery</p>
+      <h1 class="intro-title">Merry Christmas</h1>
+      <p class="intro-sub">စာအိတ်လေးကို နှိပ်ပြီး ဖွင့်ကြည့်လိုက်ပါရှင့်</p>
+
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the Christmas letter">
+        <div class="envelope-back"></div>
+        <div class="letter-preview" id="letterPreview">
+          <!-- Wax-seal inspired holly SVG inside the letter preview -->
+          <span class="preview-seal" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+              <circle cx="24" cy="24" r="21" fill="#c94a4a" />
+              <path d="M14 26c3-7 9-8 10-2-4 5-7 6-10 2z" fill="#7aa686" />
+              <path d="M34 26c-3-7-9-8-10-2 4 5 7 6 10 2z" fill="#5f8f6d" />
+              <circle cx="24" cy="26" r="3.2" fill="#f7efe5" />
+              <circle cx="20.5" cy="29.5" r="2.6" fill="#f7efe5" />
+              <circle cx="27.5" cy="29.5" r="2.6" fill="#f7efe5" />
+            </svg>
+          </span>
+        </div>
+        <div class="envelope-front" id="envelopeFront"></div>
+        <div class="envelope-flap" id="envelopeFlap"></div>
+        <div class="envelope-shadow"></div>
+      </div>
+
+      <p class="hint">Click or tap to open</p>
+    </section>
+
+    <!-- Letter and playful proposal screen -->
+    <section class="screen letter-screen hidden" id="letterScreen">
+      <article class="letter-paper" id="letterPaper">
+        <button class="close-btn" id="closeLetter" type="button" aria-label="Close letter">&times;</button>
+
+        <!-- Corner holly ornament to frame the letter paper -->
+        <div class="paper-ornament" aria-hidden="true">
+          <svg viewBox="0 0 64 32" width="64" height="32" fill="none">
+            <path d="M32 16C24 6 12 8 6 16c8 6 18 6 26 0z" fill="#7aa686" />
+            <path d="M32 16c8-10 20-8 26 0-8 6-18 6-26 0z" fill="#5f8f6d" />
+            <circle cx="32" cy="17" r="4" fill="#c94a4a" />
+            <circle cx="26.5" cy="20" r="3" fill="#b03a3a" />
+            <circle cx="37.5" cy="20" r="3" fill="#b03a3a" />
+          </svg>
+        </div>
+
+        <div class="letter-inner">
+          <p class="letter-date">December 25 &bull; 2026</p>
+          <h2 class="letter-greeting">Dear Swan,</h2>
+
+          <div class="letter-body">
+            <p>Merry Christmas ပါရှင့် .. ဒီနှစ် Christmas လေးမှာ ပျော်ရွှင်မှုတွေ၊ နွေးထွေးမှုတွေနဲ့ အရာရာ အဆင်ပြေချောမွေ့ပါစေလို့ အရင်ဆုံး ဆုတောင်းပေးလိုက်ပါတယ်။</p>
+            <p>စဉ်းစားကြည့်တော့ သူ့ကို ချစ်မိသွားတာ ဒီနေ့နဲ့ဆို တစ်နှစ်တောင် ပြည့်သွားပါပြီ။ နေ့ရက်တိုင်းမှာ သူ့ရဲ့ အပြုံးလေးတွေ၊ စကားသံလေးတွေက ကိုယ့်အတွက် အကောင်းဆုံး လက်ဆောင်လေးတွေ ဖြစ်နေဆဲပါ။</p>
+            <p>တစ်နှစ်လုံး ရင်ထဲမှာ သိမ်းထားရတာလည်း ကြာပြီဆိုတော့ ဒီ Christmas မှာတော့ နည်းနည်း အရေးကြီးတာလေးတစ်ခု ပြောစရာ ရှိပါတယ်။</p>
+            <p class="letter-question">လူသားအားလုံးပဲ Merry Christmas ပါ ... သူကတော့ Marry me ပါရှန် xD</p>
+          </div>
+
+          <p class="letter-signature">
+            Warmest Christmas Wishes,<br />
+            <span class="signature-name">Yue</span>
+          </p>
+        </div>
+      </article>
+
+      <div class="question-card hidden" id="questionCard">
+        <h2 class="question-title">Marry me?</h2>
+        <p class="question-sub"> Merry Christmas Everyone..  စွမ်းစွမ်းကတော့ Marry me ပါ</p>
+        <div class="question-buttons">
+          <button class="btn btn-yes" id="yesBtn" type="button">Yes</button>
+          <button class="btn btn-no" id="noBtn" type="button">No</button>
+        </div>
+        <p class="plea" id="pleaText" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Celebration screen revealed once the visitor accepts -->
+    <section class="screen celebration-screen hidden" id="celebrationScreen">
+      <div class="celebration-card">
+        <!-- Festive wreath SVG to celebrate acceptance -->
+        <div class="big-emblem" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="88" height="88" fill="none">
+            <circle cx="50" cy="50" r="34" stroke="#6f9c7b" stroke-width="12" stroke-dasharray="10 4" />
+            <circle cx="50" cy="50" r="34" stroke="#8fb89a" stroke-width="6" />
+            <circle cx="50" cy="16" r="4.5" fill="#c94a4a" />
+            <circle cx="84" cy="50" r="4.5" fill="#d9a441" />
+            <circle cx="50" cy="84" r="4.5" fill="#c94a4a" />
+            <circle cx="16" cy="50" r="4.5" fill="#d9a441" />
+            <path d="M38 78l12-10 12 10-4-15-8 4-8-4-4 15z" fill="#c94a4a" />
+            <polygon points="50,32 54,43 66,43 56,50 60,61 50,54 40,61 44,50 34,43 46,43" fill="#d9a441" />
+          </svg>
+        </div>
+
+        <h2 class="celebration-title">Merry Christmas &amp; Yes!</h2>
+        <p class="celebration-text">Yes နှိပ်လိုက်ပြီဆိုတော့ ပြန်ရုပ်သိမ်းခွင့် မရှိတော့ဘူးနော်..ဟီဟိ။ တစ်နှစ်ပြည့် Christmas မှာ အပျော်ဆုံး လက်ဆောင်ကို ရလိုက်ပါပြီ။ နောက်နှစ်ပေါင်းများစွာလည်း အတူတူ Merry Christmas ကြမယ်။</p>
+        <p class="celebration-sign">-- Yours, this Christmas and always</p>
+        <button class="btn btn-restart" id="restartBtn" type="button">စာကို ပြန်ဖတ်မယ်</button>
+      </div>
+      <div class="confetti-container" id="confettiContainer" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Crafted with Christmas cheer just for you</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
