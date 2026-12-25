@@ -1,0 +1,576 @@
+/* Soft Christmas palette balancing sage green surfaces with warm red ink */
+:root {
+  --bg-top: #f7f4ec;
+  --bg-mid: #edf3ec;
+  --bg-bottom: #dce8dc;
+  --sage-light: #cbe0cf;
+  --sage-mid: #a3c4aa;
+  --sage-dark: #6f9c7b;
+  --sage-deep: #486e53;
+  --red-soft: #c94a4a;
+  --red-deep: #9e2f2f;
+  --red-tint: #f6e1e1;
+  --paper: #fffdf8;
+  --paper-line: #ebd8d4;
+  --gold: #d9a441;
+  --gold-deep: #b88425;
+  --shadow: rgba(58, 84, 65, 0.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Noto Sans Myanmar", "Poppins", sans-serif;
+  color: var(--red-deep);
+  background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Floating music control kept accessible at the top-right corner */
+.music-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border: 1.5px solid var(--sage-dark);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--sage-deep);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px var(--shadow);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px);
+}
+
+.music-toggle.playing {
+  background: var(--sage-dark);
+  color: #ffffff;
+}
+
+.scene {
+  width: 100%;
+  max-width: 900px;
+  padding: 3.5rem 1.25rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.screen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.8s ease both;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Falling Christmas SVG layer */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.snow-particle {
+  position: absolute;
+  top: -40px;
+  opacity: 0.65;
+  animation: snowFall linear forwards;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(110vh) translateX(28px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+/* Intro layout */
+.christmas-art {
+  margin-bottom: 0.35rem;
+  filter: drop-shadow(0 8px 14px rgba(72, 110, 83, 0.18));
+}
+
+.intro-eyebrow {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.intro-title {
+  font-family: "Kalam", cursive;
+  font-size: clamp(2.6rem, 8vw, 4.4rem);
+  color: var(--red-soft);
+  line-height: 1.05;
+  margin-bottom: 0.6rem;
+  text-shadow: 0 3px 10px rgba(201, 74, 74, 0.16);
+}
+
+.intro-sub {
+  font-size: 0.98rem;
+  color: var(--sage-deep);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Soft sage green envelope */
+.envelope {
+  position: relative;
+  width: min(320px, 82vw);
+  height: 210px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+  z-index: 2;
+}
+
+.envelope:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, var(--sage-light), var(--sage-mid));
+  border-radius: 12px;
+  box-shadow: 0 18px 35px var(--shadow);
+}
+
+.letter-preview {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 84%;
+  height: 120px;
+  background: var(--paper);
+  transform: translateX(-50%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s ease, bottom 0.6s ease;
+  z-index: 1;
+}
+
+.preview-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(160deg, var(--sage-mid), #8eb697);
+  border-radius: 12px;
+  z-index: 3;
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.35);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 105px;
+  background: linear-gradient(180deg, #98bf9f, var(--sage-dark));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.6s ease, z-index 0.6s ease;
+  z-index: 4;
+  border-radius: 12px 12px 0 0;
+}
+
+.envelope-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 70%;
+  height: 22px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(72, 110, 83, 0.32), transparent 70%);
+  z-index: 0;
+}
+
+.envelope.open .letter-preview {
+  transform: translateX(-50%) translateY(-160px);
+  bottom: auto;
+  z-index: 2;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .envelope-front {
+  z-index: 3;
+}
+
+.hint {
+  margin-top: 2rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: var(--sage-deep);
+  opacity: 0.85;
+}
+
+/* Letter screen with warm red typography on cream lined paper */
+.letter-screen {
+  position: relative;
+  gap: 1.5rem;
+}
+
+.letter-paper {
+  position: relative;
+  width: min(580px, 94vw);
+  background: var(--paper);
+  border: 1.5px solid var(--sage-light);
+  border-radius: 14px;
+  box-shadow: 0 24px 50px var(--shadow);
+  padding: 2.5rem 2rem 2rem;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 33px,
+    var(--paper-line) 34px
+  );
+  animation: unfold 0.8s ease both;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-2deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.paper-ornament {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  font-size: 1.8rem;
+  color: var(--red-soft);
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.close-btn:hover {
+  transform: rotate(90deg) scale(1.2);
+}
+
+.letter-inner {
+  font-size: 0.98rem;
+  line-height: 2;
+  color: var(--red-deep);
+}
+
+.letter-date {
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  margin-bottom: 1rem;
+}
+
+.letter-greeting {
+  font-family: "Kalam", "Noto Sans Myanmar", cursive;
+  font-size: 1.85rem;
+  color: var(--red-soft);
+  margin-bottom: 1rem;
+}
+
+.letter-body p {
+  margin-bottom: 1rem;
+}
+
+.letter-question {
+  text-align: center;
+  font-weight: 700;
+  color: var(--red-soft);
+  margin-top: 1.5rem;
+  font-size: 1.08rem;
+}
+
+.letter-signature {
+  margin-top: 2rem;
+  text-align: right;
+  font-style: italic;
+  color: var(--sage-deep);
+}
+
+.signature-name {
+  font-family: "Kalam", cursive;
+  font-size: 1.5rem;
+  color: var(--red-soft);
+  font-style: normal;
+}
+
+/* Playful proposal card */
+.question-card {
+  position: relative;
+  width: min(440px, 92vw);
+  min-height: 210px;
+  background: rgba(255, 253, 248, 0.96);
+  border: 1.5px solid var(--sage-light);
+  border-radius: 18px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 20px 45px var(--shadow);
+  animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.question-title {
+  font-family: "Kalam", cursive;
+  font-size: 2.35rem;
+  color: var(--red-soft);
+}
+
+.question-sub {
+  font-size: 0.92rem;
+  margin: 0.4rem 0 1.5rem;
+  color: var(--sage-deep);
+}
+
+.question-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 58px;
+}
+
+.btn {
+  border: none;
+  cursor: pointer;
+  font-family: "Noto Sans Myanmar", "Poppins", sans-serif;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.85rem 1.9rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, var(--red-soft), var(--red-deep));
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(158, 47, 47, 0.32);
+}
+
+.btn-no {
+  background: var(--sage-light);
+  color: var(--sage-deep);
+  box-shadow: 0 8px 18px rgba(72, 110, 83, 0.16);
+}
+
+.plea {
+  margin-top: 1.1rem;
+  font-size: 0.92rem;
+  color: var(--red-soft);
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+/* Celebration screen */
+.celebration-screen {
+  position: relative;
+}
+
+.celebration-card {
+  width: min(520px, 94vw);
+  background: rgba(255, 253, 248, 0.97);
+  border: 1.5px solid var(--sage-light);
+  border-radius: 22px;
+  padding: 2.8rem 2rem;
+  text-align: center;
+  box-shadow: 0 28px 60px var(--shadow);
+  position: relative;
+  z-index: 2;
+  animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.big-emblem {
+  display: inline-flex;
+  animation: gentlePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.celebration-title {
+  font-family: "Kalam", cursive;
+  font-size: 2.35rem;
+  color: var(--red-soft);
+  margin: 0.85rem 0;
+  line-height: 1.2;
+}
+
+.celebration-text {
+  font-size: 0.96rem;
+  line-height: 1.9;
+  margin-bottom: 1rem;
+  color: var(--red-deep);
+}
+
+.celebration-sign {
+  font-style: italic;
+  margin-bottom: 2rem;
+  color: var(--sage-deep);
+}
+
+.btn-restart {
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(184, 132, 37, 0.32);
+}
+
+/* Festive confetti */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  width: 11px;
+  height: 16px;
+  opacity: 0.9;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0.4;
+  }
+}
+
+/* Footer */
+.footer {
+  padding: 1rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8rem;
+  color: var(--sage-deep);
+  opacity: 0.85;
+  text-align: center;
+  z-index: 1;
+}
+
+@media (max-width: 480px) {
+  .letter-paper {
+    padding: 2rem 1.2rem 1.5rem;
+  }
+
+  .question-buttons {
+    gap: 0.6rem;
+  }
+
+  .btn {
+    padding: 0.75rem 1.4rem;
+  }
+}
