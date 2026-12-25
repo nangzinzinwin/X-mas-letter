@@ -4,7 +4,7 @@ A soft, Christmas-themed interactive confession letter built with HTML, CSS, and
 
 ## Live Demo
 
-[View Live Site]([https://nangzinzinwin.github.io/<repo-name>](https://nangzinzinwin.github.io/X-mas-letter/)/)
+[View Live Site](https://nangzinzinwin.github.io/X-mas-letter/)
 
 ## Features
 
@@ -23,4 +23,4 @@ HTML5, CSS3, Vanilla JavaScript, Web Audio API
 Clone the repository and open `index.html` in any browser:
 
 ```bash
-git clone <[https://github.com/nangzinzinwin/](https://github.com/nangzinzinwin/)>.git
+git clone [https://github.com/nangzinzinwin/X-mas-letter.git](https://github.com/nangzinzinwin/X-mas-letter.git)
